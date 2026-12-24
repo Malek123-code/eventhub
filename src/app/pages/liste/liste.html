@@ -1,0 +1,69 @@
+
+<section class="conteneur">
+
+  <h1>Découvrir les événements</h1>
+
+  <p class="compteur">
+    ❤️ Mes favoris : {{ favoris().length }}
+  </p>
+
+  <div class="filtres">
+
+    <input
+      type="text"
+      placeholder="Rechercher par titre ou club..."
+      [(ngModel)]="recherche">
+
+    <select [(ngModel)]="categorie">
+      <option value="toutes">Toutes les catégories</option>
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+
+    <select [(ngModel)]="critereTri">
+      <option value="date">Trier par date</option>
+      <option value="places">Trier par places restantes</option>
+    </select>
+
+    <select [(ngModel)]="ordreTri">
+      <option value="asc">Croissant</option>
+      <option value="desc">Décroissant</option>
+    </select>
+
+  </div>
+
+  
+@defer (on viewport) {
+  <div class="grille">
+
+    @for (
+      e of (evenements()
+        | filtreEvenements:recherche:categorie
+        | triEvenements:critereTri:ordreTri);
+      track e.id
+    ) {
+
+      <app-carte-evenement
+        [evenement]="e"
+        (ajouterFavori)="ajouterFavori($event)">
+      </app-carte-evenement>
+
+    } @empty {
+
+      <p class="liste-vide">
+        Aucun événement ne correspond à votre recherche.
+      </p>
+
+    }
+
+  </div>
+} @placeholder {
+  <p class="liste-vide">
+    Chargement des événements...
+  </p>
+}
+
+
+</section>

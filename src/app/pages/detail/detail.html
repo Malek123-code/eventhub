@@ -1,0 +1,103 @@
+
+<section class="conteneur">
+
+  @if (evenement(); as e) {
+
+    <a routerLink="/evenements" class="retour">
+      ← Retour aux événements
+    </a>
+
+    <article class="detail">
+
+      <span class="categorie">
+        {{ e.categorie }}
+      </span>
+
+      <h1>{{ e.titre }}</h1>
+
+      <p class="description">
+        {{ e.description }}
+      </p>
+
+      <div class="informations">
+
+        <p><strong>Club :</strong> {{ e.club }}</p>
+
+        <p>
+          <strong>Date :</strong>
+          {{ e.date | date:'EEEE dd MMMM yyyy à HH:mm' }}
+        </p>
+
+        <p><strong>Lieu :</strong> {{ e.lieu }}</p>
+
+        <p>
+          <strong>Prix :</strong>
+          {{ e.gratuit ? 'Gratuit' : 'Payant' }}
+        </p>
+
+        <p><strong>Capacité :</strong> {{ e.capacite }} places</p>
+
+        <p>
+          <strong>Places réservées :</strong>
+          {{ e.placesReservees }}
+        </p>
+
+        <p>
+          <strong>Places restantes :</strong>
+          {{ placesRestantes() }}
+        </p>
+
+      </div>
+
+      <h3>Remplissage des places</h3>
+
+      <div class="barre">
+        <div
+          class="progression"
+          [style.width.%]="pourcentage()">
+        </div>
+      </div>
+
+      <p class="pourcentage">
+        {{ pourcentage() | number:'1.0-0' }} % des places réservées
+      </p>
+
+      <p class="statut">
+        {{ placesRestantes() | etatPlaces }}
+      </p>
+
+      @if (placesRestantes() > 0 && !estTermine()) {
+
+        <a
+          class="bouton"
+          [routerLink]="['/evenements', e.id, 'reserver']">
+          Réserver
+        </a>
+
+      } @else if (placesRestantes() <= 0 && !estTermine()) {
+
+        <p class="complet">Événement complet</p>
+
+      } @else {
+
+        <p class="termine">Cet événement est terminé.</p>
+
+      }
+
+    </article>
+
+  } @else {
+
+    <div class="introuvable">
+      <h1>404</h1>
+
+      <h2>Événement introuvable</h2>
+
+      <a routerLink="/evenements">
+        Retour à la liste des événements
+      </a>
+    </div>
+
+  }
+
+</section>

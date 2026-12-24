@@ -1,0 +1,52 @@
+
+<div class="connexion-container">
+
+  <div class="connexion-card">
+
+    <h1>Connexion à EventHub</h1>
+
+    <p class="sous-titre">
+      Connectez-vous pour accéder à votre espace.
+    </p>
+
+    <form (ngSubmit)="seConnecter()">
+
+      <label for="email">Adresse email</label>
+      <input
+        id="email"
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        required
+        placeholder="Votre email">
+
+      <label for="password">Mot de passe</label>
+      <input
+        id="password"
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        required
+        placeholder="Votre mot de passe">
+
+      @if (erreur) {
+        <p class="erreur">{{ erreur }}</p>
+      }
+
+      <button type="submit">Se connecter</button>
+
+    </form>
+
+    <div class="comptes">
+      <h3>Comptes de démonstration</h3>
+
+      <p><strong>Étudiant</strong></p>
+      <p>etudiant@iset.tn / etudiant123</p>
+
+      <p><strong>Organisateur</strong></p>
+      <p>club@iset.tn / club123</p>
+    </div>
+
+  </div>
+
+</div>

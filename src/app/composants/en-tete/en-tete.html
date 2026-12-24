@@ -1,0 +1,16 @@
+
+<header class="header">
+  <h1>EventHub</h1>
+
+  <nav>
+    <a routerLink="/liste">Accueil</a>
+    <a routerLink="/connexion">Connexion</a>
+    <a routerLink="/mes-reservations">Mes réservations</a>
+
+    @if (session.role() === 'organisateur') {
+      <a routerLink="/organisateur/nouveau">
+        + Créer un événement
+      </a>
+    }
+  </nav>
+</header>

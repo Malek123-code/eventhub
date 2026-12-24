@@ -1,0 +1,69 @@
+
+.carte {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  transition: transform 0.2s;
+}
+
+.carte:hover {
+  transform: translateY(-4px);
+}
+
+.entete-carte {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge {
+  padding: 6px 12px;
+  border-radius: 20px;
+  color: white;
+  font-size: 12px;
+}
+
+.atelier { background: #2563eb; }
+.conference { background: #9333ea; }
+.competition { background: #dc2626; }
+.sortie { background: #059669; }
+
+.statut {
+  font-weight: bold;
+}
+
+.complet { color: red; }
+.disponible { color: green; }
+.termine-text { color: #777; }
+
+.termine {
+  opacity: 0.55;
+  background: #eee;
+}
+
+button {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 6px;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+}
+.btn-details {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 18px;
+  background: #5145a5;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.btn-details:hover {
+  background: #393078;
+}

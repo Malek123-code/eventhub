@@ -1,0 +1,51 @@
+
+<section class="form-container">
+  <h1>Créer un nouvel événement</h1>
+  <p>Remplissez les informations de votre événement.</p>
+
+  <form [formGroup]="formulaire" (ngSubmit)="creerEvenement()">
+
+    <label>Titre de l'événement</label>
+    <input type="text" formControlName="titre"
+           placeholder="Exemple : Journée informatique">
+
+    @if (formulaire.controls.titre.touched &&
+         formulaire.controls.titre.invalid) {
+      <small>Le titre est obligatoire.</small>
+    }
+
+    <label>Description</label>
+    <textarea formControlName="description"
+              placeholder="Description de l'événement"></textarea>
+
+    <label>Catégorie</label>
+    <select formControlName="categorie">
+      @for (categorie of categories; track categorie) {
+        <option [value]="categorie">{{ categorie }}</option>
+      }
+    </select>
+
+    <label>Club organisateur</label>
+    <input type="text" formControlName="club"
+           placeholder="Nom du club">
+
+    <label>Date et heure</label>
+    <input type="datetime-local" formControlName="date">
+
+    <label>Lieu</label>
+    <input type="text" formControlName="lieu"
+           placeholder="Lieu de l'événement">
+
+    <label>Capacité maximale</label>
+    <input type="number" formControlName="capacite" min="1">
+
+    <label class="checkbox-label">
+      <input type="checkbox" formControlName="gratuit">
+      Événement gratuit
+    </label>
+
+    <button type="submit">Créer l'événement</button>
+    <a routerLink="/evenements">Annuler</a>
+
+  </form>
+</section>

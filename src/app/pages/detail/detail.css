@@ -1,0 +1,90 @@
+
+.conteneur {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 20px;
+}
+
+.retour {
+  display: inline-block;
+  margin-bottom: 20px;
+  color: #2563eb;
+  text-decoration: none;
+}
+
+.detail {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.1);
+}
+
+.categorie {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 7px 14px;
+  border-radius: 20px;
+}
+
+h1 {
+  color: #1e293b;
+  margin-top: 20px;
+}
+
+.description {
+  color: #64748b;
+  line-height: 1.7;
+}
+
+.informations {
+  margin-top: 25px;
+  line-height: 1.8;
+}
+
+.barre {
+  height: 15px;
+  background: #e5e7eb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.progression {
+  height: 100%;
+  background: #2563eb;
+  transition: width 0.3s;
+}
+
+.pourcentage {
+  color: #64748b;
+}
+
+.statut {
+  font-weight: bold;
+  color: #059669;
+}
+
+.bouton {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 25px;
+  background: #2563eb;
+  color: white;
+  border-radius: 8px;
+  text-decoration: none;
+}
+
+.complet {
+  color: red;
+  font-weight: bold;
+}
+
+.termine {
+  color: #777;
+  font-weight: bold;
+}
+
+.introuvable {
+  text-align: center;
+  padding: 60px 20px;
+}

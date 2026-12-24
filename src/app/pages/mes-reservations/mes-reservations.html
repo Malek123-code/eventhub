@@ -1,0 +1,76 @@
+
+<div class="reservations-container">
+
+  <h1>Mes réservations</h1>
+
+  <p class="description">
+    Retrouvez ici toutes vos réservations d'événements.
+  </p>
+
+  @if (mesReservations().length > 0) {
+
+    <div class="reservations-list">
+
+      @for (reservation of mesReservations(); track reservation.id) {
+
+        @let evenement = evenementsService.obtenirEvenement(reservation.evenementId);
+
+        <div class="reservation-card">
+
+          @if (evenement) {
+
+            <h2>{{ evenement.titre }}</h2>
+
+            <p>
+              <strong>Club :</strong>
+              {{ evenement.club }}
+            </p>
+
+            <p>
+              <strong>Date de l'événement :</strong>
+              {{ evenement.date | date:'dd/MM/yyyy HH:mm' }}
+            </p>
+
+          } @else {
+            <p>Événement introuvable.</p>
+          }
+
+          <p>
+            <strong>Nombre de places :</strong>
+            {{ reservation.nbPlaces }}
+          </p>
+
+          <p>
+            <strong>Date de réservation :</strong>
+            {{ reservation.dateReservation | date:'dd/MM/yyyy HH:mm' }}
+          </p>
+
+          <button
+            class="btn-annuler"
+            (click)="annulerReservation(reservation.id)">
+            Annuler la réservation
+          </button>
+
+        </div>
+
+      }
+
+    </div>
+
+  } @else {
+
+    <div class="empty-message">
+      <h2>Aucune réservation</h2>
+
+      <p>
+        Vous n'avez aucune réservation pour le moment.
+      </p>
+
+      <a routerLink="/evenements">
+        Découvrir les événements
+      </a>
+    </div>
+
+  }
+
+</div>
